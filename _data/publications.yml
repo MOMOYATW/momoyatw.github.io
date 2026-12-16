@@ -17,6 +17,9 @@
     - label: Code
       url: https://github.com/MOMOYATW/SkelMo
       icon: fab fa-github
+    - label: Dataset
+      url: https://huggingface.co/datasets/momoya2000/SkelMo
+      icon: fas fa-database
 
 - title: "GSV3D: Gaussian Splatting-based Geometric Distillation with Stable Video Diffusion for Single-Image 3D Object Generation"
   authors: "**Ye Tao**, Jiawei Zhang, Yahao Shi, Dongqing Zou, Bin Zhou"

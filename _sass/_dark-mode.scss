@@ -333,6 +333,21 @@
     border-color: #557a95;
   }
 
+  html[data-theme="dark"] .page__content .pub-card__title a:not(:hover):not(:focus-visible) {
+    color: inherit;
+  }
+
+  @media (max-width: #{$medium - 1px}) {
+    html[data-theme="dark"] .pub-card .pub-card__tldr-toggle {
+      background: transparent;
+      border-color: #2b3a42;
+
+      &[aria-expanded="true"] {
+        color: #94b9cf;
+      }
+    }
+  }
+
   html[data-theme="dark"] .pub-card__tldr {
     color: #bac8cf;
     background: rgba(#7fa7bf, 0.08);

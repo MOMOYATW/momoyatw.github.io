@@ -2,11 +2,11 @@
 
 {% assign pub = include.publication %}
 {% assign teaser = pub.teaser %}
+{% assign first_link = pub.links | first %}
 
 <article class="pub-card">
   <div class="pub-card__teaser">
-    {% if pub.links.size > 0 %}
-      {% assign first_link = pub.links | first %}
+    {% if first_link %}
       <a href="{{ first_link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ pub.title | strip_html | escape }}">
     {% endif %}
     {% capture teaser_url %}{% if teaser contains "://" %}{{ teaser }}{% else %}{{ teaser | prepend: '/images/' | prepend: base_path }}{% endif %}{% endcapture %}
@@ -24,13 +24,19 @@
         width="{{ pub.image_width }}"{% endif %}{% if pub.image_height %}
         height="{{ pub.image_height }}"{% endif %}>
     {% endif %}
-    {% if pub.links.size > 0 %}
+    {% if first_link %}
       </a>
     {% endif %}
   </div>
 
   <div class="pub-card__body">
-    <h3 class="pub-card__title">{{ pub.title }}</h3>
+    <h3 class="pub-card__title">
+      {% if first_link %}
+        <a href="{{ first_link.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title | escape }}</a>
+      {% else %}
+        {{ pub.title | escape }}
+      {% endif %}
+    </h3>
 
     <p class="pub-card__authors">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
 
@@ -39,7 +45,7 @@
     </p>
 
     {% if pub.links.size > 0 or pub.tldr %}
-      <div class="pub-card__links">
+      <div class="pub-card__links{% if pub.links.size >= 4 %} pub-card__links--compact{% endif %}">
         {% for link in pub.links %}
           <a class="pub-card__link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
             {% include publication-link-icon.html icon=link.icon label=link.label %}

@@ -15,12 +15,12 @@ redirect_from:
 
 <ul class="news-list">
   <li>
-    <time datetime="2026-09">Sep 2026</time>
-    <span><span class="news-list__emoji" aria-hidden="true">🏆</span>Received the Outstanding Academic Performance Award from City University of Hong Kong.</span>
+    <time datetime="2026-11">Nov 2026</time>
+    <span><span class="news-list__emoji" aria-hidden="true">🚀</span>We released the <a href="https://huggingface.co/datasets/momoya2000/SkelMo">SkelMo dataset</a> on Hugging Face with 20,316 skeletal motion clips.</span>
   </li>
   <li>
-    <time datetime="2026-07">Jul 2026</time>
-    <span><span class="news-list__emoji" aria-hidden="true">🎓</span>Passed my Ph.D. qualifying examination and advanced to candidacy.</span>
+    <time datetime="2026-09">Sep 2026</time>
+    <span><span class="news-list__emoji" aria-hidden="true">🏆</span>Received the Outstanding Academic Performance Award from City University of Hong Kong.</span>
   </li>
   <li>
     <time datetime="2026-06">Jun 2026</time>
@@ -50,5 +50,18 @@ redirect_from:
   <li>
     <span class="award-list__date">2019 – 2022</span>
     <span>Outstanding Student Scholarship, School of Computer Science, Northwestern Polytechnical University</span>
+  </li>
+</ul>
+
+## Academic Service {#service}
+
+<ul class="service-list">
+  <li>
+    <span class="service-list__role">Conference Reviewer</span>
+    <span>Pacific Graphics (PG)</span>
+  </li>
+  <li>
+    <span class="service-list__role">Journal Reviewer</span>
+    <span>IEEE Transactions on Image Processing (TIP)</span>
   </li>
 </ul>
