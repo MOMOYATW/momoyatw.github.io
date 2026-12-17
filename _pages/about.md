@@ -15,6 +15,10 @@ redirect_from:
 
 <ul class="news-list">
   <li>
+    <time datetime="2026-12">Dec 2026</time>
+    <span><span class="news-list__emoji" aria-hidden="true">🎉</span><a href="https://research.davytao.me/chainmo/">ChainMo</a> was accepted to <strong class="news-venue">ICLR 2027</strong>.</span>
+  </li>
+  <li>
     <time datetime="2026-11">Nov 2026</time>
     <span><span class="news-list__emoji" aria-hidden="true">🚀</span>We released the <a href="https://huggingface.co/datasets/momoya2000/SkelMo">SkelMo dataset</a> on Hugging Face with 20,316 skeletal motion clips.</span>
   </li>

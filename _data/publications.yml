@@ -1,3 +1,20 @@
+- title: "ChainMo: Chain-Segment Motion Modeling across Arbitrary Skeleton Topologies"
+  authors: "**Ye Tao**, Yuxin Yao, Kendong Liu, Dapeng Wu, Junhui Hou"
+  venue: "International Conference on Learning Representations (ICLR)"
+  year: 2027
+  teaser: publications/chainmo-poster-16x9.jpg
+  video: publications/chainmo-teaser-16x9.mp4
+  image_width: 960
+  image_height: 540
+  tldr: "Generates motion for characters with different skeletons by modeling chains of joints together, then decoding the motion into joint rotations for each character without inverse kinematics."
+  links:
+    - label: Project
+      url: https://research.davytao.me/chainmo/
+      icon: fas fa-home
+    - label: OpenReview
+      url: https://openreview.net/forum?id=xkVuywbGkJ
+      icon: fas fa-external-link-alt
+
 - title: "SkelMo: Universal Skeletal Motion Generation for 3D Rigged Shapes"
   authors: "**Ye Tao**, Yuxin Yao, Kendong Liu, Dapeng Wu, Junhui Hou"
   venue: "European Conference on Computer Vision (ECCV)"
