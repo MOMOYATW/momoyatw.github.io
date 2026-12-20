@@ -48,7 +48,7 @@ Open [http://127.0.0.1:4000](http://127.0.0.1:4000). Jekyll rebuilds content and
 - Update biography and profile links in `_includes/home-profile.html`.
 - Update news and honors in `_pages/about.md`.
 - Add or edit papers in `_data/publications.yml`; publication teasers should preferably use a 16:9 canvas.
-- Replace `files/Ye_Tao_Academic_CV.pdf` when publishing a new CV.
+- Publish only `files/Ye_Tao_Academic_CV.pdf`. Keep the editable Word file local.
 - Update global metadata, social profiles, and site identity in `_config.yml`.
 
 Before committing, run:

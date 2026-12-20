@@ -71,6 +71,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - "files/*.docx"
   - node_modules
   - vendor
 encoding: "utf-8"
