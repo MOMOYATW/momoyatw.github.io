@@ -223,6 +223,7 @@
         --card: #162339;
         --gold: #f4d598;
         .home-profile__name { color: var(--gold); }
+        .masthead__brand, .page__content h2 { --holiday-ink: #eed9b2; }
       }
 
       .masthead__brand img { filter: hue-rotate(12deg) brightness(.8) contrast(1.5); }
