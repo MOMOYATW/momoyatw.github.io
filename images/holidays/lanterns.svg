@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 132">
+  <defs>
+    <radialGradient id="silk" cx=".48" cy=".44" r=".6">
+      <stop stop-color="#ff8545"/><stop offset=".48" stop-color="#ed4631"/>
+      <stop offset=".82" stop-color="#c02426"/><stop offset="1" stop-color="#8c1720"/>
+    </radialGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#b57530"/><stop offset=".46" stop-color="#ffe195"/><stop offset="1" stop-color="#be8030"/>
+    </linearGradient>
+    <g id="lamp">
+      <path d="M0-27V-96M0 26V39" stroke="#bb4335" stroke-width="1.8"/>
+      <circle cy="-34" r="3" fill="#dba451"/>
+      <ellipse rx="34" ry="26" fill="url(#silk)"/>
+      <g stroke="#ffc46a" fill="none" stroke-width="1.2" opacity=".8">
+        <ellipse rx="24" ry="26"/><ellipse rx="11" ry="26"/>
+        <path d="M-20-21Q0-16 20-21M-20 21Q0 16 20 21"/>
+      </g>
+      <g fill="url(#gold)" stroke="#b3712b" stroke-width=".6">
+        <rect x="-13" y="-29" width="26" height="6" rx="2"/>
+        <rect x="-13" y="23" width="26" height="6" rx="2"/>
+        <circle cy="34" r="3.3"/>
+      </g>
+      <path fill="#ce332a" d="M-4 43Q0 34 4 43L6 65 3 64 2 67 0 65-2 67-3 64-6 65Z"/>
+      <path stroke="#ff9860" d="M-1 44L-2 64M1 44L2 64"/>
+      <path stroke="#eeb553" stroke-width="2.2" d="M-4 44H4"/>
+    </g>
+    <g id="cloud" fill="none" stroke="#d29a47" stroke-linecap="round" stroke-width="1.6">
+      <path d="M0 0H47C55 0 56-9 48-9Q44-9 44-6C42-22 20-21 20-9C20-3 31-2 31-8Q31-11 28-10M7-5H15M22 5H37"/>
+    </g>
+    <path id="shimmer" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6" fill="#e4af52"/>
+  </defs>
+  <use href="#lamp" transform="translate(72 62)"/>
+  <use href="#lamp" transform="translate(188 43) scale(.8)"/>
+  <use href="#cloud" transform="translate(16 110) scale(.78)"/>
+  <use href="#cloud" transform="translate(90 27) scale(.64)"/>
+  <use href="#cloud" transform="translate(252 96) scale(-.86 .86)"/>
+  <use href="#cloud" transform="translate(138 73) scale(.55)"/>
+  <use href="#shimmer" x="25" y="45"/><use href="#shimmer" x="105" y="92"/>
+  <use href="#shimmer" x="152" y="32"/><use href="#shimmer" x="234" y="54"/>
+  <g fill="#d8a95d">
+    <circle cx="31" cy="76" r="2"/><circle cx="44" cy="21" r="2.4"/>
+    <circle cx="118" cy="54" r="1.8"/><circle cx="95" cy="114" r="2"/>
+    <circle cx="155" cy="98" r="2"/><circle cx="226" cy="25" r="2.5"/>
+  </g>
+</svg>

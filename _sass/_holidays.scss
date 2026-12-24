@@ -1,0 +1,304 @@
+/* Holiday decorations stay inside the empty space above the biography. */
+
+@media screen {
+  html[data-holiday] {
+    --paper: #fcfbf6;
+    --glass: rgba(252, 251, 246, .91);
+    --holiday-ink: #215947;
+    --holiday-muted: #526e63;
+    --holiday-accent: #a83440;
+    --holiday-active: #24624e;
+    --rule: #e4e3d7;
+    --wash: #eff3ec;
+    --card: #fffefa;
+    --snow: #849eab;
+
+    &[data-theme="dark"] {
+      --paper: #101e1b;
+      --glass: rgba(16, 30, 27, .91);
+      --holiday-ink: #b6e3ca;
+      --holiday-muted: #a3bdb2;
+      --holiday-accent: #ffaca4;
+      --rule: #2d433b;
+      --wash: #223932;
+      --card: #192a25;
+      --snow: #e0f7ff;
+    }
+
+    &, body { background-color: var(--paper); }
+
+    .masthead {
+      background-color: var(--glass);
+      border-color: var(--rule);
+    }
+
+    .masthead__brand {
+      position: relative;
+
+      img { filter: hue-rotate(-48deg) saturate(1.25) brightness(.88) contrast(1.3); }
+
+      &::after {
+        content: "";
+        position: absolute;
+        width: 31px;
+        height: 23px;
+        top: calc(50% - 30px);
+        left: 9px;
+        transform: rotate(18deg);
+        background: url("../../images/holidays/hat.svg") center / contain no-repeat;
+        pointer-events: none;
+      }
+    }
+
+    .greedy-nav a, .home-profile__name, .home-profile__links i, .page__content h2 {
+      color: var(--holiday-ink);
+    }
+
+    .greedy-nav {
+      .visible-links a::before { background: var(--holiday-accent); }
+      button:not(.close) .navicon, .navicon::before, .navicon::after { background: var(--holiday-ink); }
+      .hidden-links {
+        background: var(--card);
+        border-color: var(--rule);
+        &::before { border-color: var(--rule) transparent; }
+        &::after { border-color: var(--card) transparent; }
+        li { border-color: var(--rule); }
+        a:hover { color: var(--holiday-accent); background: var(--wash); }
+      }
+    }
+
+    .theme-toggle, .pub-card__link, .page__footer {
+      background-color: var(--wash);
+      border-color: var(--rule);
+      color: var(--holiday-ink);
+    }
+
+    .home-profile, .page__content h2, .pub-card { border-color: var(--rule); }
+    .home-profile__role a { color: var(--holiday-muted); }
+    .pub-card { background-color: var(--card); }
+    .pub-card__tldr { background: var(--wash); border-color: var(--holiday-muted); }
+
+    .greedy-nav a, .home-profile a, .page__content a:not(.pub-card__link), .theme-toggle {
+      &:hover, &:focus-visible { color: var(--holiday-accent); }
+    }
+
+    .pub-card__link:hover, .pub-card__tldr-toggle[aria-expanded="true"] {
+      background: var(--holiday-active);
+      border-color: var(--holiday-active);
+      color: #fff;
+    }
+
+    .home-profile__avatar {
+      position: relative;
+      width: 180px;
+
+      img { border-color: #cda865; }
+
+      &::after {
+        content: "";
+        position: absolute;
+        width: 39%;
+        height: 31%;
+        right: 2%;
+        bottom: 1%;
+        background: url("../../images/holidays/holly.svg") center / contain no-repeat;
+        pointer-events: none;
+      }
+    }
+
+    .home-profile {
+      position: relative;
+
+      &::before, &::after {
+        content: "";
+        pointer-events: none;
+        position: absolute;
+        top: calc(-2em - 3px);
+        width: 7rem;
+        aspect-ratio: 130 / 132;
+        background: url("../../images/holidays/ornaments.svg") no-repeat;
+        background-size: 200% auto;
+        transform-origin: 50% 0;
+      }
+
+      &::before { right: 7rem; }
+      &::after { right: 0; background-position: right top; }
+    }
+
+    @media (max-width: #{$medium - 1px}) {
+      .pub-card .pub-card__tldr-toggle {
+        &, &:hover, &[aria-expanded="true"] {
+          background: transparent;
+          border-color: var(--rule);
+          color: var(--holiday-ink);
+        }
+      }
+
+      .home-profile__avatar { width: 112px; margin-inline: auto; }
+
+      .home-profile {
+        &::before, &::after {
+          top: calc(-0.9rem - 3px);
+          width: calc(50% - 68px);
+          max-width: 98px;
+        }
+        &::before { right: calc(50% + 68px); }
+        &::after { left: calc(50% + 68px); }
+      }
+    }
+
+    &[data-holiday="spring"] {
+      --paper: #fffbf4;
+      --glass: rgba(255, 251, 244, .91);
+      --holiday-ink: #942e27;
+      --holiday-muted: #795e50;
+      --holiday-accent: #ad3926;
+      --holiday-active: #9e372b;
+      --rule: #eadccc;
+      --wash: #f9eee3;
+      --card: #fffefa;
+
+      &[data-theme="dark"] {
+        --paper: #211719;
+        --glass: rgba(33, 23, 25, .91);
+        --holiday-ink: #f4cf94;
+        --holiday-muted: #d1b9ab;
+        --holiday-accent: #ff9982;
+        --rule: #4c3332;
+        --wash: #422726;
+        --card: #2c1e20;
+        .home-profile::before, .home-profile::after {
+          filter: drop-shadow(0 3px 12px rgba(#fc6b2d, .18));
+        }
+      }
+
+      .holiday-snow { display: none; }
+      .masthead__brand img { filter: hue-rotate(155deg) saturate(1.8) brightness(.77) contrast(1.65); }
+      .masthead__brand::after { content: none; }
+      .home-profile__avatar::after {
+        width: 49%;
+        height: 38%;
+        bottom: 0;
+        right: -3%;
+        background-image: url("../../images/holidays/plum.svg");
+      }
+      .home-profile::before, .home-profile::after {
+        background-image: url("../../images/holidays/lanterns.svg");
+      }
+    }
+
+    &[data-holiday="newyear"] {
+      --paper: #f8f9fc;
+      --glass: rgba(248, 249, 252, .91);
+      --holiday-ink: #233b60;
+      --holiday-muted: #546884;
+      --holiday-accent: #90621f;
+      --holiday-active: #314e76;
+      --rule: #dde2ea;
+      --wash: #edf1f7;
+      --card: #fff;
+      --gold: #af782c;
+
+      &[data-theme="dark"] {
+        --paper: #0e182b;
+        --glass: rgba(14, 24, 43, .91);
+        --holiday-ink: #d4e2f7;
+        --holiday-muted: #acbdd7;
+        --holiday-accent: #f5d597;
+        --rule: #293951;
+        --wash: #20314b;
+        --card: #162339;
+        --gold: #f4d598;
+        .home-profile__name { color: var(--gold); }
+      }
+
+      .masthead__brand img { filter: hue-rotate(12deg) brightness(.8) contrast(1.5); }
+      .masthead__brand::after { content: none; }
+      .home-profile__avatar::after {
+        background-image: url("../../images/holidays/popper.svg");
+        width: 36%;
+        height: 33%;
+      }
+
+      .home-profile::before, .home-profile::after {
+        background-image: url("../../images/holidays/countdown.svg");
+      }
+
+      /* Centre the year on the pennant, including when the two ornaments split. */
+      .home-profile::after {
+        content: var(--new-year);
+        content: var(--new-year) / "";
+        display: grid;
+        place-items: center;
+        color: #ffe2a5;
+        font: 600 1.18rem/1 $display-serif;
+        font-variant-numeric: lining-nums tabular-nums;
+        user-select: none;
+
+        @media (max-width: #{$medium - 1px}) {
+          font-size: clamp(12px, 4vw, 16px);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .home-profile::before { animation: baubles 3.6s ease-in-out; }
+      .home-profile::after { animation: baubles 4s ease-in-out reverse; }
+
+      /* Two staggered layers drift behind the text, each falling one tile per cycle. */
+      .holiday-snow {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        color: var(--snow);
+
+        &::before, &::after {
+          content: "";
+          position: absolute;
+          inset: -8vw -24px;
+          margin-top: calc(0px - var(--tile));
+          background-image:
+            radial-gradient(circle at 7% 12%, currentColor 1px, transparent 2.4px),
+            radial-gradient(circle at 43% 5%, currentColor 1.2px, transparent 2.8px),
+            radial-gradient(circle at 83% 23%, currentColor .7px, transparent 2px),
+            radial-gradient(circle at 26% 37%, currentColor 1.5px, transparent 3.2px),
+            radial-gradient(circle at 61% 52%, currentColor 1px, transparent 2.2px),
+            radial-gradient(circle at 13% 69%, currentColor .8px, transparent 2px),
+            radial-gradient(circle at 94% 76%, currentColor 1.4px, transparent 3px),
+            radial-gradient(circle at 46% 91%, currentColor 1px, transparent 2.3px);
+          background-size: var(--tile) var(--tile);
+          animation: snowfall 23s linear infinite;
+        }
+
+        &::before {
+          --tile: 540px;
+          --slant: 6deg;
+          opacity: .23;
+        }
+
+        &::after {
+          --tile: 425px;
+          --slant: -7deg;
+          opacity: .14;
+          background-position: 165px 0;
+          animation-duration: 33s;
+          animation-delay: -14s;
+        }
+      }
+    }
+  }
+}
+
+@keyframes snowfall {
+  from { transform: translate(0, 0) skewY(var(--slant)); }
+  50% { transform: translate(22px, calc(var(--tile) / 2)) skewY(var(--slant)); }
+  to { transform: translate(0, var(--tile)) skewY(var(--slant)); }
+}
+
+@keyframes baubles {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(2.4deg); }
+  55% { transform: rotate(-1.6deg); }
+  80% { transform: rotate(.6deg); }
+}

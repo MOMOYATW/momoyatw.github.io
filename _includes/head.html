@@ -19,6 +19,59 @@
 
     root.className = root.className.replace(/\bno-js\b/g, '') + ' js ';
 
+    {% if page.url == '/' %}
+    /* Use the visitor's calendar so the season ends without another build. */
+    var params = new URLSearchParams(window.location.search);
+    var preview = params.get('holiday');
+    if (params.get('christmas') === 'on') preview = 'christmas';
+    if (params.get('christmas') === 'off') preview = 'off';
+
+    /* First day of the lunar year, counted from Jan 1 (day 1).
+       https://www.hko.gov.hk/en/gts/time/conversion1_text.htm
+       Some Intl implementations put the 2027 new moon a day late. */
+    function isSpringFestival(date) {
+      var firstDays = [
+        48, 37, 26, 44, 34,  /* 2026–2030 */
+        23, 42, 31, 50, 39,  /* 2031–2035 */
+        28, 46, 35, 24, 43,  /* 2036–2040 */
+        32, 22, 41, 30, 48,  /* 2041–2045 */
+        37, 26, 45, 33, 23   /* 2046–2050 */
+      ];
+      var first = firstDays[date.getFullYear() - 2026];
+      var day = date.getDate() + (date.getMonth() === 1 ? 31 : 0);
+      return date.getMonth() < 2 && day >= first - 1 && day <= first + 6;
+    }
+
+    var seasonTimer;
+    function updateSeason() {
+      var now = new Date();
+      var month = now.getMonth() + 1;
+      var day = now.getDate();
+      var holiday = '';
+      if (month === 12 && day >= 20 && day <= 26) holiday = 'christmas';
+      if ((month === 12 && day >= 27) || (month === 1 && day <= 3)) holiday = 'newyear';
+      if (isSpringFestival(now)) holiday = 'spring';
+      if (preview === 'christmas' || preview === 'newyear' || preview === 'spring') holiday = preview;
+      if (holiday && preview !== 'off') {
+        root.setAttribute('data-holiday', holiday);
+      } else {
+        root.removeAttribute('data-holiday');
+      }
+      if (holiday === 'newyear') {
+        var year = now.getFullYear() + (month === 12 ? 1 : 0);
+        root.style.setProperty('--new-year', '"' + year + '"');
+      } else {
+        root.style.removeProperty('--new-year');
+      }
+      updateControls(root.getAttribute('data-theme'));
+      clearTimeout(seasonTimer);
+      var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      seasonTimer = setTimeout(updateSeason, midnight - now);
+    }
+    updateSeason();
+    document.addEventListener('visibilitychange', updateSeason);
+    {% endif %}
+
     function storedTheme() {
       try {
         var theme = window.localStorage.getItem(storageKey);
@@ -45,7 +98,15 @@
       }
 
       if (themeColor) {
-        themeColor.setAttribute('content', isDark ? '#11191d' : '#557a95');
+        var color = isDark ? '#11191d' : '#557a95';
+        if (root.getAttribute('data-holiday') === 'spring') {
+          color = isDark ? '#211719' : '#942e27';
+        } else if (root.getAttribute('data-holiday') === 'newyear') {
+          color = isDark ? '#0e182b' : '#233b60';
+        } else if (root.getAttribute('data-holiday') === 'christmas') {
+          color = isDark ? '#101e1b' : '#225b49';
+        }
+        themeColor.setAttribute('content', color);
       }
     }
 

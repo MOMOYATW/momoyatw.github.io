@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 132">
+  <defs>
+    <linearGradient id="gold" x2=".85" y2="1">
+      <stop stop-color="#bd8236"/><stop offset=".37" stop-color="#ffe7a3"/>
+      <stop offset=".76" stop-color="#d29543"/><stop offset="1" stop-color="#f4ca81"/>
+    </linearGradient>
+    <linearGradient id="night" x2=".85" y2="1">
+      <stop stop-color="#405d88"/><stop offset=".5" stop-color="#203959"/>
+      <stop offset="1" stop-color="#0e1d39"/>
+    </linearGradient>
+    <path id="glint" fill="#e3ae54" d="M0-7Q.7-1 5 0Q.7 1 0 7Q-.7 1-5 0Q-.7-1 0-7"/>
+    <g id="burst" fill="none" stroke-linecap="round">
+      <path id="rays" stroke="#d69c47" stroke-width="2.3" d="M0-6V-17M0 6V17M6 0H17M-6 0H-17"/>
+      <use href="#rays" transform="rotate(45)"/>
+      <g id="dots" stroke="#f2bd68" stroke-width="2.8" transform="rotate(22.5)">
+        <path d="M0-12V-13M0 12V13M12 0H13M-12 0H-13"/>
+      </g>
+      <use href="#dots" transform="rotate(45)"/>
+    </g>
+    <g id="ticks" stroke="#efd08d" stroke-width="1.8" stroke-linecap="round">
+      <path d="M0-25V-21M0 25V21M-25 0H-21M25 0H21"/>
+    </g>
+  </defs>
+  <!-- A pocket watch counting down to midnight. -->
+  <path stroke="#cb994c" stroke-width="1.6" d="M69 0V33M195 0V15"/>
+  <g transform="translate(69 77)">
+    <circle cy="-40" r="6" fill="none" stroke="#dba956" stroke-width="2.5"/>
+    <rect x="-6" y="-38" width="12" height="7" rx="2" fill="url(#gold)"/>
+    <circle r="35" fill="url(#gold)" stroke="#c9954d"/>
+    <circle r="31" fill="url(#night)"/>
+    <circle r="28" fill="none" stroke="#e7b565"/>
+    <use href="#ticks"/><use href="#ticks" transform="rotate(30)"/><use href="#ticks" transform="rotate(60)"/>
+    <path stroke="#ffe6ae" stroke-width="3" fill="none" stroke-linecap="round" d="M-10-17 0 0V-14"/>
+    <circle r="3.1" fill="#eba94c"/>
+  </g>
+  <!-- The year is set by the page in the middle of this pennant. -->
+  <path fill="none" stroke="#c69347" stroke-width="1.6" d="M155 36 195 14 235 36"/>
+  <path fill="url(#night)" stroke="#c79853" stroke-width="1.5" d="M157 36H233V90L195 108 157 90Z"/>
+  <path fill="none" stroke="#f1c882" stroke-width="1.2" d="M162 38V87L195 102 228 87V38"/>
+  <rect x="150" y="33" width="90" height="5" rx="2.5" fill="url(#gold)"/>
+  <path fill="#e1a44a" d="M195 109Q190 113 191 126H199Q200 113 195 109"/>
+  <circle cx="195" cy="109" r="3.5" fill="#f7ce7b"/>
+  <use href="#glint" x="195" y="87"/>
+  <use href="#burst" transform="translate(24 36) rotate(12)"/>
+  <use href="#burst" transform="translate(113 48) rotate(25) scale(.72)"/>
+  <use href="#burst" transform="translate(239 109) rotate(8) scale(.88)"/>
+  <use href="#glint" x="20" y="91"/><use href="#glint" x="106" y="111"/>
+  <use href="#glint" x="147" y="20"/><use href="#glint" x="245" y="61"/>
+  <g fill="#e2ad56">
+    <circle cx="51" cy="18" r="2"/><circle cx="28" cy="67" r="1.5"/>
+    <circle cx="91" cy="31" r="2"/><circle cx="122" cy="85" r="2.2"/>
+    <circle cx="141" cy="55" r="1.6"/><circle cx="150" cy="104" r="2.2"/>
+    <circle cx="222" cy="14" r="2.2"/><circle cx="250" cy="84" r="1.5"/>
+  </g>
+</svg>

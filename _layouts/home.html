@@ -4,6 +4,8 @@ layout: default
 
 {% include base_path %}
 
+<div class="holiday-snow" aria-hidden="true"></div>
+
 <main id="main" class="home-main" role="main">
   <article class="home-page" itemscope itemtype="https://schema.org/WebPage">
     {% if page.title %}<meta itemprop="name" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
