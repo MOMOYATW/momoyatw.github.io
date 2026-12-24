@@ -29,7 +29,7 @@
     /* First day of the lunar year, counted from Jan 1 (day 1).
        https://www.hko.gov.hk/en/gts/time/conversion1_text.htm
        Some Intl implementations put the 2027 new moon a day late. */
-    function isSpringFestival(date) {
+    function springFestival(date) {
       var firstDays = [
         48, 37, 26, 44, 34,  /* 2026–2030 */
         23, 42, 31, 50, 39,  /* 2031–2035 */
@@ -37,9 +37,15 @@
         32, 22, 41, 30, 48,  /* 2041–2045 */
         37, 26, 45, 33, 23   /* 2046–2050 */
       ];
-      var first = firstDays[date.getFullYear() - 2026];
+      var year = date.getFullYear();
+      var first = firstDays[year - 2026];
+      var afterFebruary = date.getMonth() > 1;
       var day = date.getDate() + (date.getMonth() === 1 ? 31 : 0);
-      return date.getMonth() < 2 && day >= first - 1 && day <= first + 6;
+      return {
+        active: !afterFebruary && day >= first - 1 && day <= first + 6,
+        /* Outside the festival, preview the next celebration. */
+        year: afterFebruary || day > first + 6 ? year + 1 : year
+      };
     }
 
     var seasonTimer;
@@ -50,12 +56,19 @@
       var holiday = '';
       if (month === 12 && day >= 20 && day <= 26) holiday = 'christmas';
       if ((month === 12 && day >= 27) || (month === 1 && day <= 3)) holiday = 'newyear';
-      if (isSpringFestival(now)) holiday = 'spring';
+      var spring = springFestival(now);
+      if (spring.active) holiday = 'spring';
       if (preview === 'christmas' || preview === 'newyear' || preview === 'spring') holiday = preview;
       if (holiday && preview !== 'off') {
         root.setAttribute('data-holiday', holiday);
       } else {
         root.removeAttribute('data-holiday');
+      }
+      if (root.getAttribute('data-holiday') === 'spring') {
+        /* The zodiac strip starts with the Rat (2020). */
+        root.style.setProperty('--zodiac-index', (spring.year - 2020) % 12);
+      } else {
+        root.style.removeProperty('--zodiac-index');
       }
       if (holiday === 'newyear') {
         var year = now.getFullYear() + (month === 12 ? 1 : 0);

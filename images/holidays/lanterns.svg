@@ -1,4 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 132">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 132">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .cloud { animation: drift 1s cubic-bezier(.2,.7,.25,1) backwards; }
+      .gilt { animation: appear .75s .85s ease-out backwards; }
+      @keyframes drift {
+        from { opacity: 0; transform: translate(-14px, 4px); }
+        to { opacity: 1; transform: translate(0, 0); }
+      }
+      @keyframes appear { from { opacity: 0; } }
+    }
+    #still:target * { animation: none; }
+  </style>
   <defs>
     <radialGradient id="silk" cx=".48" cy=".44" r=".6">
       <stop stop-color="#ff8545"/><stop offset=".48" stop-color="#ed4631"/>
@@ -12,7 +24,7 @@
       <circle cy="-34" r="3" fill="#dba451"/>
       <ellipse rx="34" ry="26" fill="url(#silk)"/>
       <g stroke="#ffc46a" fill="none" stroke-width="1.2" opacity=".8">
-        <ellipse rx="24" ry="26"/><ellipse rx="11" ry="26"/>
+        <ellipse rx="24" ry="26"/>
         <path d="M-20-21Q0-16 20-21M-20 21Q0 16 20 21"/>
       </g>
       <g fill="url(#gold)" stroke="#b3712b" stroke-width=".6">
@@ -30,14 +42,16 @@
     <path id="shimmer" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6" fill="#e4af52"/>
   </defs>
   <use href="#lamp" transform="translate(72 62)"/>
+  <ellipse cx="72" cy="62" rx="22" ry="17.5" fill="#bd2326"/>
   <use href="#lamp" transform="translate(188 43) scale(.8)"/>
-  <use href="#cloud" transform="translate(16 110) scale(.78)"/>
-  <use href="#cloud" transform="translate(90 27) scale(.64)"/>
-  <use href="#cloud" transform="translate(252 96) scale(-.86 .86)"/>
-  <use href="#cloud" transform="translate(138 73) scale(.55)"/>
-  <use href="#shimmer" x="25" y="45"/><use href="#shimmer" x="105" y="92"/>
-  <use href="#shimmer" x="152" y="32"/><use href="#shimmer" x="234" y="54"/>
-  <g fill="#d8a95d">
+  <ellipse cx="188" cy="43" rx="8.8" ry="20" stroke="#ffc46a" fill="none" opacity=".8"/>
+  <g transform="translate(16 110) scale(.78)"><use class="cloud" href="#cloud" style="animation-delay:.52s"/></g>
+  <g transform="translate(90 27) scale(.64)"><use class="cloud" href="#cloud" style="animation-delay:.82s"/></g>
+  <g transform="translate(252 96) scale(-.86 .86)"><use class="cloud" href="#cloud" style="animation-delay:.65s"/></g>
+  <g transform="translate(138 73) scale(.55)"><use class="cloud" href="#cloud" style="animation-delay:.94s"/></g>
+  <g class="gilt" fill="#d8a95d">
+    <use href="#shimmer" x="25" y="45"/><use href="#shimmer" x="105" y="92"/>
+    <use href="#shimmer" x="152" y="32"/><use href="#shimmer" x="234" y="54"/>
     <circle cx="31" cy="76" r="2"/><circle cx="44" cy="21" r="2.4"/>
     <circle cx="118" cy="54" r="1.8"/><circle cx="95" cy="114" r="2"/>
     <circle cx="155" cy="98" r="2"/><circle cx="226" cy="25" r="2.5"/>

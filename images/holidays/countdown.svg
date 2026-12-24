@@ -1,4 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 132">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 132">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .firework { animation: bloom .82s cubic-bezier(.16,.75,.28,1) backwards; }
+      .sparks { animation: appear .65s .8s ease-out backwards; }
+      @keyframes bloom {
+        from { opacity: 0; transform: scale(.08); }
+        65% { opacity: 1; transform: scale(1.08); }
+        to { transform: scale(1); }
+      }
+      @keyframes appear { from { opacity: 0; } }
+    }
+    #still:target * { animation: none; }
+  </style>
   <defs>
     <linearGradient id="gold" x2=".85" y2="1">
       <stop stop-color="#bd8236"/><stop offset=".37" stop-color="#ffe7a3"/>
@@ -41,12 +54,12 @@
   <path fill="#e1a44a" d="M195 109Q190 113 191 126H199Q200 113 195 109"/>
   <circle cx="195" cy="109" r="3.5" fill="#f7ce7b"/>
   <use href="#glint" x="195" y="87"/>
-  <use href="#burst" transform="translate(24 36) rotate(12)"/>
-  <use href="#burst" transform="translate(113 48) rotate(25) scale(.72)"/>
-  <use href="#burst" transform="translate(239 109) rotate(8) scale(.88)"/>
-  <use href="#glint" x="20" y="91"/><use href="#glint" x="106" y="111"/>
-  <use href="#glint" x="147" y="20"/><use href="#glint" x="245" y="61"/>
-  <g fill="#e2ad56">
+  <g transform="translate(24 36) rotate(12)"><use class="firework" href="#burst" style="animation-delay:.54s"/></g>
+  <g transform="translate(113 48) rotate(25) scale(.72)"><use class="firework" href="#burst" style="animation-delay:1.05s"/></g>
+  <g transform="translate(239 109) rotate(8) scale(.88)"><use class="firework" href="#burst" style="animation-delay:.8s"/></g>
+  <g class="sparks" fill="#e2ad56">
+    <use href="#glint" x="20" y="91"/><use href="#glint" x="106" y="111"/>
+    <use href="#glint" x="147" y="20"/><use href="#glint" x="245" y="61"/>
     <circle cx="51" cy="18" r="2"/><circle cx="28" cy="67" r="1.5"/>
     <circle cx="91" cy="31" r="2"/><circle cx="122" cy="85" r="2.2"/>
     <circle cx="141" cy="55" r="1.6"/><circle cx="150" cy="104" r="2.2"/>
